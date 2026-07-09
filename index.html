@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1a1a2e" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="مشاوير" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <title>مشاوير</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  </head>
+  <body>
+
+    <!-- شاشة الترحيب -->
+    <div id="splash-screen" class="splash-screen">
+      <div class="splash-content">
+        <div class="splash-logo">📦</div>
+        <h1 class="splash-title">مشاوير</h1>
+        <p class="splash-subtitle">توصيل سريع وآمن</p>
+        <div class="splash-loader">
+          <div class="loader-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- التطبيق الرئيسي -->
+    <div id="app" class="app hidden">
+
+      <!-- شريط التنقل العلوي -->
+      <header class="top-bar">
+        <div class="top-bar-inner">
+          <button class="menu-btn" id="menuBtn" aria-label="القائمة">
+            <span></span><span></span><span></span>
+          </button>
+          <div class="logo-area">
+            <span class="logo-icon">📦</span>
+            <span class="logo-text">مشاوير</span>
+          </div>
+          <button class="whatsapp-top-btn" id="whatsappTopBtn" aria-label="واتساب">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.096.541 4.058 1.484 5.762L0 24l6.417-1.681A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.369l-.359-.213-3.808.998.999-3.718-.234-.375A9.818 9.818 0 1112 21.818z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- القائمة الجانبية -->
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-logo">
+            <span class="logo-icon">📦</span>
+            <span>مشاوير</span>
+          </div>
+          <button class="sidebar-close" id="sidebarClose">✕</button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="#" class="sidebar-link active" data-page="home">
+            <span class="link-icon">🏠</span> الرئيسية
+          </a>
+          <a href="#" class="sidebar-link" data-page="orders">
+            <span class="link-icon">📋</span> طلباتي
+          </a>
+          <a href="#" class="sidebar-link" data-page="chat">
+            <span class="link-icon">💬</span> دردشة
+          </a>
+          <a href="#" class="sidebar-link" data-page="about">
+            <span class="link-icon">ℹ️</span> عن التطبيق
+          </a>
+        </nav>
+
+        <div class="sidebar-contact">
+          <p class="contact-label">تواصل معنا</p>
+          <a href="https://wa.me/962776930761" target="_blank" class="wa-btn-sidebar">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.096.541 4.058 1.484 5.762L0 24l6.417-1.681A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.369l-.359-.213-3.808.998.999-3.718-.234-.375A9.818 9.818 0 1112 21.818z"/></svg>
+            واتساب: 962776930761+
+          </a>
+          <p class="admin-entry-link" id="adminEntryLink">لوحة التحكم</p>
+        </div>
+      </aside>
+
+      <!-- المحتوى الرئيسي -->
+      <main class="main-content">
+
+        <!-- صفحة الرئيسية -->
+        <section id="page-home" class="page active">
+
+          <!-- بانر الترحيب -->
+          <div class="hero-banner">
+            <div class="hero-text">
+              <h2>أهلاً بك في <span>مشاوير</span></h2>
+              <p>توصيل طلباتك بسرعة وأمان</p>
+            </div>
+            <div class="hero-icon">📦</div>
+          </div>
+
+          <!-- نوع الطلب -->
+          <div class="section-title">نوع الطلب</div>
+          <div class="order-types-grid">
+            <div class="order-type-card selected" onclick="selectOrderType(this,'بقالة')" data-type="بقالة">
+              <div class="ot-icon">🛒</div>
+              <div class="ot-name">بقالة</div>
+            </div>
+            <div class="order-type-card" onclick="selectOrderType(this,'صيدلية')" data-type="صيدلية">
+              <div class="ot-icon">💊</div>
+              <div class="ot-name">صيدلية</div>
+            </div>
+            <div class="order-type-card" onclick="selectOrderType(this,'طرود')" data-type="طرود">
+              <div class="ot-icon">📦</div>
+              <div class="ot-name">طرود</div>
+            </div>
+            <div class="order-type-card" onclick="selectOrderType(this,'مطعم')" data-type="مطعم">
+              <div class="ot-icon">🍔</div>
+              <div class="ot-name">مطعم</div>
+            </div>
+            <div class="order-type-card" onclick="selectOrderType(this,'ملابس')" data-type="ملابس">
+              <div class="ot-icon">👕</div>
+              <div class="ot-name">ملابس</div>
+            </div>
+            <div class="order-type-card" onclick="selectOrderType(this,'أخرى')" data-type="أخرى">
+              <div class="ot-icon">🔖</div>
+              <div class="ot-name">أخرى</div>
+            </div>
+          </div>
+
+          <!-- نموذج الطلب -->
+          <div class="booking-form" id="bookingForm">
+            <h3 class="form-title">📦 اطلب التوصيل الآن</h3>
+
+            <div class="form-group">
+              <label>اسمك الكريم</label>
+              <input type="text" id="clientName" placeholder="أدخل اسمك" />
+            </div>
+            <div class="form-group">
+              <label>رقم الهاتف</label>
+              <input type="tel" id="clientPhone" placeholder="مثال: 07XXXXXXXX" dir="ltr" />
+            </div>
+
+            <!-- عنوان الاستلام + خريطة -->
+            <div class="form-group">
+              <label>عنوان الاستلام</label>
+              <div class="location-input-wrap">
+                <input type="text" id="fromLocation" placeholder="من أين نستلم الطلب؟" />
+                <button class="pin-btn" onclick="openMap('from')" title="تحديد على الخريطة">
+                  📍
+                </button>
+              </div>
+              <div id="fromMapPreview" class="map-preview hidden">
+                <div id="fromMapContainer" class="map-container"></div>
+                <div class="map-coords" id="fromCoords"></div>
+                <button class="confirm-location-btn" onclick="confirmLocation('from')">✅ تأكيد الموقع</button>
+              </div>
+            </div>
+
+            <!-- عنوان التوصيل + خريطة -->
+            <div class="form-group">
+              <label>عنوان التوصيل</label>
+              <div class="location-input-wrap">
+                <input type="text" id="toLocation" placeholder="إلى أين نوصل الطلب؟" />
+                <button class="pin-btn" onclick="openMap('to')" title="تحديد على الخريطة">
+                  📍
+                </button>
+              </div>
+              <div id="toMapPreview" class="map-preview hidden">
+                <div id="toMapContainer" class="map-container"></div>
+                <div class="map-coords" id="toCoords"></div>
+                <button class="confirm-location-btn" onclick="confirmLocation('to')">✅ تأكيد الموقع</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>وصف الطلب</label>
+              <textarea id="orderNotes" rows="3" placeholder="اذكر تفاصيل الطلب، الكمية، أي تعليمات خاصة..."></textarea>
+            </div>
+
+            <button class="submit-btn" id="submitBtn" onclick="submitOrder()">
+              <span>تأكيد الطلب</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+
+          <!-- زر واتساب -->
+          <a href="https://wa.me/962776930761" target="_blank" class="whatsapp-float">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.096.541 4.058 1.484 5.762L0 24l6.417-1.681A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.369l-.359-.213-3.808.998.999-3.718-.234-.375A9.818 9.818 0 1112 21.818z"/></svg>
+            استفسار عبر واتساب
+          </a>
+        </section>
+
+        <!-- صفحة طلباتي -->
+        <section id="page-orders" class="page">
+          <div class="page-header">
+            <h2>📋 طلباتي</h2>
+          </div>
+          <div id="ordersList" class="orders-list">
+            <div class="empty-state">
+              <div class="empty-icon">🛣️</div>
+              <p>لا توجد طلبات حتى الآن</p>
+              <small>ابدأ بحجز أول مشوارك!</small>
+            </div>
+          </div>
+        </section>
+
+        <!-- صفحة عن التطبيق -->
+        <section id="page-about" class="page">
+          <div class="page-header">
+            <h2>ℹ️ عن مشاوير</h2>
+          </div>
+          <div class="about-card">
+            <div class="about-logo">📦</div>
+            <h3>تطبيق مشاوير</h3>
+            <p>منصتك الموثوقة لتوصيل الطلبات بسرعة وأمان — نوصل طلبك لأي مكان تريده.</p>
+          </div>
+          <div class="contact-info-box">
+            <h4>📞 تواصل معنا</h4>
+            <a href="https://wa.me/962776930761" target="_blank" class="contact-item">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.096.541 4.058 1.484 5.762L0 24l6.417-1.681A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.369l-.359-.213-3.808.998.999-3.718-.234-.375A9.818 9.818 0 1112 21.818z"/></svg>
+              واتساب: 962776930761+
+            </a>
+          </div>
+          <div class="version-info">الإصدار 1.0.0</div>
+        </section>
+
+        <!-- صفحة الأدمن -->
+        <section id="page-admin" class="page">
+          <div class="page-header">
+            <h2>⚙️ لوحة التحكم</h2>
+          </div>
+
+          <!-- تسجيل دخول الأدمن -->
+          <div id="adminLogin" class="admin-login-card">
+            <h3>🔐 دخول المسؤول</h3>
+            <div class="form-group">
+              <label>كلمة المرور</label>
+              <input type="password" id="adminPasswordInput" placeholder="أدخل كلمة المرور" />
+            </div>
+            <button class="submit-btn" onclick="adminLogin()">دخول</button>
+            <p class="admin-hint">كلمة المرور الافتراضية: <strong>admin123</strong></p>
+          </div>
+
+          <!-- لوحة التحكم -->
+          <div id="adminPanel" class="admin-panel hidden">
+            <div class="admin-tabs">
+              <button class="admin-tab active" onclick="switchAdminTab('orders')">📋 الطلبات</button>
+              <button class="admin-tab" onclick="switchAdminTab('chat')">💬 الدردشة</button>
+            </div>
+              <div class="stat-card">
+                <div class="stat-num" id="totalOrders">0</div>
+                <div class="stat-label">إجمالي الطلبات</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-num" id="pendingOrders">0</div>
+                <div class="stat-label">طلبات معلقة</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-num" id="doneOrders">0</div>
+                <div class="stat-label">مكتملة</div>
+              </div>
+            </div>
+
+            <div class="admin-settings">
+              <h4>⚙️ إعدادات التطبيق</h4>
+              <div class="form-group">
+                <label>رقم واتساب</label>
+                <input type="tel" id="waNumberInput" dir="ltr" placeholder="962XXXXXXXXX" />
+              </div>
+              <div class="form-group">
+                <label>كلمة مرور جديدة</label>
+                <input type="password" id="newAdminPwd" placeholder="اتركه فارغاً للإبقاء على القديمة" />
+              </div>
+              <button class="submit-btn secondary-btn" onclick="saveSettings()">حفظ الإعدادات</button>
+            </div>
+
+            <div class="admin-orders-section">
+              <h4>📋 كل الطلبات</h4>
+              <div id="adminOrdersList" class="admin-orders-list"></div>
+            </div>
+
+            <button class="logout-btn" onclick="adminLogout()">تسجيل الخروج</button>
+
+            <!-- قسم الدردشة في الأدمن -->
+            <div class="admin-chat-section">
+              <h4>💬 محادثات العملاء</h4>
+              <div id="adminChatList" class="admin-chat-list"></div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- صفحة الدردشة (للمستخدم) -->
+        <section id="page-chat" class="page chat-page">
+          <div class="chat-header-area">
+            <div class="chat-avatar">🎧</div>
+            <div class="chat-header-info">
+              <div class="chat-header-name">دعم مشاوير</div>
+              <div class="chat-header-status" id="chatStatus">متصل</div>
+            </div>
+          </div>
+
+          <div class="chat-messages" id="chatMessages">
+            <!-- رسائل الترحيب -->
+          </div>
+
+          <div class="chat-input-bar">
+            <button class="chat-emoji-btn" id="chatEmojiBtn">😊</button>
+            <input type="text" id="chatInput" placeholder="اكتب رسالتك..." autocomplete="off" />
+            <button class="chat-send-btn" id="chatSendBtn">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            </button>
+          </div>
+
+          <!-- لوحة الإيموجي -->
+          <div class="emoji-picker hidden" id="emojiPicker">
+            <div class="emoji-grid">
+              😊 😂 ❤️ 👍 🙏 😍 😭 😅 🔥 💯 👌 🥰 😢 🤔 😎 🙌 💪 🎉 ✅ ⭐
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- شريط التنقل السفلي -->
+      <nav class="bottom-nav">
+        <button class="nav-item active" data-page="home">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">الرئيسية</span>
+        </button>
+        <button class="nav-item" data-page="orders">
+          <span class="nav-icon">📋</span>
+          <span class="nav-label">طلباتي</span>
+        </button>
+        <button class="nav-item" data-page="chat">
+          <span class="nav-icon">💬</span>
+          <span class="nav-label">دردشة</span>
+          <span class="chat-badge hidden" id="chatBadge"></span>
+        </button>
+        <button class="nav-item" data-page="about">
+          <span class="nav-icon">ℹ️</span>
+          <span class="nav-label">عن التطبيق</span>
+        </button>
+      </nav>
+
+    </div>
+
+    <!-- نافذة النجاح -->
+    <div id="successModal" class="modal-overlay hidden">
+      <div class="modal-box">
+        <div class="modal-icon">✅</div>
+        <h3>تم الحجز بنجاح!</h3>
+        <p id="successMsg">سيتواصل معك فريقنا قريباً.</p>
+        <a id="waConfirmLink" href="#" target="_blank" class="wa-confirm-btn">
+          تأكيد عبر واتساب
+        </a>
+        <button onclick="closeModal()" class="close-modal-btn">إغلاق</button>
+      </div>
+    </div>
+
+    <!-- توست الإشعارات -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

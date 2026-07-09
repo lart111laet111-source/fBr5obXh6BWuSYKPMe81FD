@@ -1,0 +1,18 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node ./node_modules/vite/bin/vite.js --host 0.0.0.0",
+    "build": "node ./node_modules/vite/bin/vite.js build",
+    "preview": "node ./node_modules/vite/bin/vite.js preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "@seaverse/dataservice": "1.8.5",
+    "@vitejs/plugin-react": "4.7.0",
+    "colyseus.js": "0.16.22",
+    "typescript": "6.0.3",
+    "vite": "5.4.21"
+  },
+  "devDependencies": {},
+  "name": "app-1783597426955-55b9227b"
+}
